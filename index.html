@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NEONCORE</title>
+    <link rel="icon" type="image/png" href="../assets/images/favicon-32x32.png">
+    <link rel="stylesheet" href="nexus.css">
+</head>
+<body>
+    <img src="../assets/images/pattern-backdrop.svg" alt="" aria-hidden="true" class="backdrop">
+
+    <main class="container">
+        <section class="left-column" aria-label="NEONCORE identity overview">
+            <div id="page-logo">
+                <img src="../assets/images/logo.svg" alt="NEONCORE">
+            </div>
+
+            <div class="heading-container">
+                <h1 class="main-heading"><span class="slash" aria-hidden="true">//</span> join the</h1>
+                <h1 class="main-heading">nexus</h1>
+                <span class="subtitle">initialize your neoncore identity</span>
+            </div>
+
+            <aside class="operator-block" aria-label="Operator ID readout">
+                <div class="operator-meta">
+                    <span class="operator-id">operator id</span>
+                    <span id="counter">0/5 ready</span>
+                </div>
+                <h2 id="operator-callsign-preview" class="operator-preview">unassigned</h2>
+                <hr>
+                <ul class="status-list">
+                    <li>
+                        <span class="status-name">callsign</span>
+                        <span class="line" aria-hidden="true"></span>
+                        <span class="callsign-status">pending</span>
+                    </li>
+                    <li>
+                        <span class="status-name">email</span>
+                        <span class="line" aria-hidden="true"></span>
+                        <span class="email-status">pending</span>
+                    </li>
+                    <li>
+                        <span class="status-name">password</span>
+                        <span class="line" aria-hidden="true"></span>
+                        <span class="password-status">pending</span>
+                    </li>
+                    <li>
+                        <span class="status-name">confirm</span>
+                        <span class="line" aria-hidden="true"></span>
+                        <span class="confirm-password-status">pending</span>
+                    </li>
+                    <li>
+                        <span class="status-name">terms</span>
+                        <span class="line" aria-hidden="true"></span>
+                        <span class="terms-status">required</span>
+                    </li>
+                </ul>
+            </aside>
+        </section>
+
+        <section class="form-column" aria-label="Operator registration">
+            <form id="sign-up-form" class="form" novalidate>
+                <div class="form-header">
+                    <span>new operator</span>
+                    <span>all fields required</span>
+                </div>
+
+                <div class="field-group">
+                    <label for="callsign"><span class="arrow" aria-hidden="true">&gt;</span> callsign</label>
+                    <div class="field-control" id="callsign-control">
+                        <input
+                            type="text"
+                            id="callsign"
+                            name="callsign"
+                            autocomplete="username"
+                            placeholder="e.g. Vortex_07"
+                            aria-describedby="callsign-hint callsign-error"
+                        >
+                        <span class="valid-check" id="callsign-check" aria-hidden="true" hidden>
+                            <img src="../assets/images/icon-tick-16.svg" alt="">
+                        </span>
+                    </div>
+                    <p class="field-hint" id="callsign-hint">3-20 characters: letters, numbers, _ or -</p>
+                    <p class="field-error" id="callsign-error" role="alert" hidden></p>
+                </div>
+
+                <div class="field-group">
+                    <label for="email"><span class="arrow" aria-hidden="true">&gt;</span> email</label>
+                    <div class="field-control" id="email-control">
+                        <input
+                            type="email"
+                            id="email"
+                            name="email"
+                            autocomplete="email"
+                            placeholder="you@example.com"
+                            aria-describedby="email-hint email-error"
+                        >
+                        <span class="valid-check" id="email-check" aria-hidden="true" hidden>
+                            <img src="../assets/images/icon-tick-16.svg" alt="">
+                        </span>
+                    </div>
+                    <p class="field-hint" id="email-hint">Enter a valid email address</p>
+                    <p class="field-error" id="email-error" role="alert" hidden></p>
+                </div>
+
+                <div class="field-group">
+                    <label for="password"><span class="arrow" aria-hidden="true">&gt;</span> password</label>
+                    <div class="field-control has-toggle" id="password-control">
+                        <input
+                            type="password"
+                            id="password"
+                            name="password"
+                            autocomplete="new-password"
+                            aria-describedby="password-strength password-hint password-error"
+                        >
+                        <span class="valid-check" id="password-check" aria-hidden="true" hidden>
+                            <img src="../assets/images/icon-tick-16.svg" alt="">
+                        </span>
+                        <button
+                            type="button"
+                            class="toggle-password"
+                            id="toggle-password"
+                            aria-label="Show password"
+                            aria-pressed="false"
+                            aria-controls="password"
+                        >
+                            <img src="../assets/images/icon-eye.svg" alt="" aria-hidden="true">
+                        </button>
+                    </div>
+                    <div class="strength-meter" id="password-strength">
+                        <div class="strength-bars" aria-hidden="true">
+                            <span class="strength-segment"></span>
+                            <span class="strength-segment"></span>
+                            <span class="strength-segment"></span>
+                            <span class="strength-segment"></span>
+                        </div>
+                        <span class="strength-label" id="strength-label" aria-live="polite"></span>
+                    </div>
+                    <p class="field-hint" id="password-hint">At least 8 characters</p>
+                    <p class="field-error" id="password-error" role="alert" hidden></p>
+                </div>
+
+                <div class="field-group">
+                    <label for="confirm-password"><span class="arrow" aria-hidden="true">&gt;</span> confirm password</label>
+                    <div class="field-control has-toggle" id="confirm-control">
+                        <input
+                            type="password"
+                            id="confirm-password"
+                            name="confirmPassword"
+                            autocomplete="new-password"
+                            aria-describedby="confirm-hint confirm-error"
+                        >
+                        <span class="valid-check" id="confirm-check" aria-hidden="true" hidden>
+                            <img src="../assets/images/icon-tick-16.svg" alt="">
+                        </span>
+                        <button
+                            type="button"
+                            class="toggle-password"
+                            id="toggle-confirm-password"
+                            aria-label="Show confirm password"
+                            aria-pressed="false"
+                            aria-controls="confirm-password"
+                        >
+                            <img src="../assets/images/icon-eye.svg" alt="" aria-hidden="true">
+                        </button>
+                    </div>
+                    <p class="field-hint" id="confirm-hint">Must match your password</p>
+                    <p class="field-error" id="confirm-error" role="alert" hidden></p>
+                </div>
+
+                <div class="field-group terms-group">
+                    <div class="terms-row">
+                        <input
+                            type="checkbox"
+                            id="terms"
+                            name="terms"
+                            aria-describedby="terms-error"
+                        >
+                        <label for="terms" class="terms-label">
+                            I accept the <a href="#terms">terms</a> and <a href="#privacy">privacy policy</a>
+                        </label>
+                    </div>
+                    <p class="field-error" id="terms-error" role="alert" hidden></p>
+                </div>
+
+                <button type="submit" id="submit-btn" class="submit-btn">initialize account</button>
+
+                <div class="form-footer">
+                    <span>Already an operator? <a href="#login">Log in</a></span>
+                </div>
+
+                <div id="live-region" class="sr-only" aria-live="polite" aria-atomic="true"></div>
+            </form>
+        </section>
+    </main>
+
+    <script src="nexus.js"></script>
+</body>
+</html>
